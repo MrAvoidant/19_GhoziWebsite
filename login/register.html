@@ -150,8 +150,67 @@ body::before{
 
 </div>
 
-<!-- REGISTER.JS sesuai LKPD -->
-<script src="js/register.js"></script>
+<!-- REGISTER.JS sesuai LKPD — inline agar bisa jalan dari file lokal maupun GitHub Pages -->
+<script>
+function doRegister() {
+  const username = document.getElementById("username").value.trim();
+  const email    = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const alertEl  = document.getElementById("alertRegister");
+
+  if (!username || !email || !password) {
+    showAlert(alertEl, "⚠️ Semua kolom wajib diisi!", "error"); return;
+  }
+  if (password.length < 6) {
+    showAlert(alertEl, "⚠️ Password minimal 6 karakter!", "error"); return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showAlert(alertEl, "⚠️ Format email tidak valid!", "error"); return;
+  }
+
+  const localUsers = JSON.parse(localStorage.getItem("localUsers") || "{}");
+  if (localUsers[username]) {
+    showAlert(alertEl, "❌ Username sudah digunakan, pilih yang lain!", "error"); return;
+  }
+
+  showAlert(alertEl, "⏳ Sedang memproses...", "success");
+
+  const params = new URLSearchParams();
+  params.append("username", username);
+  params.append("email", email);
+  params.append("password", password);
+
+  fetch("https://herisusanta.my.id/javalogin/api/register", { method: "POST", body: params })
+    .then(res => res.json())
+    .then(data => {
+      if (data.message && data.message.toLowerCase().includes("username")) {
+        showAlert(alertEl, "❌ Username sudah digunakan!", "error");
+      } else {
+        simpanLokalDanAlihkan(username, email, password, alertEl);
+      }
+    })
+    .catch(() => simpanLokalDanAlihkan(username, email, password, alertEl));
+}
+
+function simpanLokalDanAlihkan(username, email, password, alertEl) {
+  const localUsers = JSON.parse(localStorage.getItem("localUsers") || "{}");
+  localUsers[username] = { nama: username, email, password };
+  localStorage.setItem("localUsers", JSON.stringify(localUsers));
+  showAlert(alertEl, "✅ Akun berhasil dibuat! 🎉 Mengalihkan ke halaman login...", "success");
+  setTimeout(() => { window.location.href = "index.html"; }, 1500);
+}
+
+function showAlert(el, pesan, tipe) {
+  el.textContent = pesan;
+  el.className   = "alert " + tipe + " show";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("registerForm").addEventListener("keydown", e => {
+    if (e.key === "Enter") doRegister();
+  });
+});
+</script>
 
 </body>
 </html>
