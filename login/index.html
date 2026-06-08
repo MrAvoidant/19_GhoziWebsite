@@ -238,8 +238,80 @@ body::before{
 
 </div>
 
-<!-- LOGIN.JS sesuai LKPD -->
-<script src="js/login.js"></script>
+<!-- LOGIN.JS sesuai LKPD — inline agar bisa jalan dari file lokal maupun GitHub Pages -->
+<script>
+const API_URL = "https://herisusanta.my.id/javalogin/api/";
+
+function doLogin() {
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const alertEl  = document.getElementById("alertLogin");
+
+  if (!username || !password) {
+    showAlert(alertEl, "⚠️ Username dan password wajib diisi!", "error");
+    return;
+  }
+
+  showAlert(alertEl, "⏳ Sedang memproses...", "success");
+
+  const params = new URLSearchParams();
+  params.append("username", username);
+  params.append("password", password);
+
+  fetch(API_URL + "login", { method: "POST", body: params })
+    .then(res => res.json())
+    .then(data => {
+      // API herisusanta mengembalikan berbagai format, tangani semua
+      const berhasil = data.status === "success"
+                    || data.result === "success"
+                    || data.token
+                    || (data.message && data.message.toLowerCase().includes("success"));
+
+      if (berhasil) {
+        simpanSession(username, data.nama || data.name || username);
+      } else {
+        // Coba akun lokal (dari hasil register)
+        if (cekAkunLokal(username, password)) return;
+        showAlert(alertEl, "❌ " + (data.message || "Username atau password salah!"), "error");
+      }
+    })
+    .catch(() => {
+      // API tidak bisa diakses — pakai akun lokal
+      if (!cekAkunLokal(username, password)) {
+        showAlert(alertEl, "❌ Tidak dapat terhubung ke server. Coba daftar dulu lalu login.", "error");
+      }
+    });
+}
+
+function cekAkunLokal(username, password) {
+  const alertEl   = document.getElementById("alertLogin");
+  const localUsers = JSON.parse(localStorage.getItem("localUsers") || "{}");
+  if (localUsers[username] && localUsers[username].password === password) {
+    simpanSession(username, localUsers[username].nama || username);
+    return true;
+  }
+  return false;
+}
+
+function simpanSession(username, nama) {
+  const alertEl = document.getElementById("alertLogin");
+  localStorage.setItem("userSession", JSON.stringify({ username, nama }));
+  sessionStorage.setItem("baruLogin", "1");
+  showAlert(alertEl, "✅ Login berhasil! Mengalihkan...", "success");
+  setTimeout(() => { window.location.href = "../index.html"; }, 1000);
+}
+
+function showAlert(el, pesan, tipe) {
+  el.textContent = pesan;
+  el.className   = "alert " + tipe + " show";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("loginForm").addEventListener("keydown", e => {
+    if (e.key === "Enter") doLogin();
+  });
+});
+</script>
 
 </body>
 </html>
