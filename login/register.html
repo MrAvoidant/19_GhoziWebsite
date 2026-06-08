@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Daftar — PokeCard Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --red:#e3000b;
+  --yellow:#ffcb05;
+  --dark:#1a1a2e;
+  --light:#f8f4ef;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --radius:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Nunito',sans-serif;
+  background:linear-gradient(135deg,var(--dark) 0%,#16213e 50%,#0f3460 100%);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:2rem;
+}
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='%23ffffff08'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.login-wrap{
+  background:#fff;
+  border-radius:20px;
+  width:100%;
+  max-width:420px;
+  overflow:hidden;
+  box-shadow:0 24px 80px rgba(0,0,0,.35);
+  position:relative;
+  z-index:1;
+}
+.login-header{
+  background:linear-gradient(135deg,var(--red),#b0000a);
+  padding:2.5rem 2rem 2rem;
+  text-align:center;
+}
+.login-header .logo{
+  font-family:'Bangers',cursive;
+  font-size:2rem;
+  color:var(--yellow);
+  letter-spacing:.05em;
+  text-decoration:none;
+  display:block;
+  margin-bottom:.3rem;
+  text-shadow:2px 2px 0 rgba(0,0,0,.2);
+}
+.login-header h2{color:#fff;font-size:1.1rem;font-weight:800;margin-bottom:.2rem}
+.login-header p{color:rgba(255,255,255,.7);font-size:.82rem}
+.auth-tabs{display:flex;border-bottom:2px solid var(--border)}
+.auth-tab{
+  flex:1;padding:.9rem;text-align:center;font-weight:800;font-size:.85rem;
+  cursor:pointer;border:none;background:transparent;color:var(--muted);
+  transition:all .2s;border-bottom:3px solid transparent;margin-bottom:-2px;
+  font-family:'Nunito',sans-serif;
+}
+.auth-tab.active{color:var(--red);border-bottom-color:var(--red)}
+.login-body{padding:2rem}
+.alert{
+  padding:.8rem 1rem;border-radius:8px;font-size:.82rem;
+  font-weight:700;margin-bottom:1rem;display:none;
+}
+.alert.error{background:#fff0f0;border:1px solid #fecaca;color:#dc2626}
+.alert.success{background:#f0fdf4;border:1px solid #bbf7d0;color:#16a34a}
+.alert.show{display:block}
+.form-group{margin-bottom:1.2rem}
+.form-label{
+  display:block;font-weight:800;font-size:.8rem;
+  text-transform:uppercase;letter-spacing:.08em;color:var(--dark);margin-bottom:.5rem;
+}
+.form-input{
+  width:100%;padding:.75rem 1rem;border:2px solid var(--border);
+  border-radius:8px;font-family:'Nunito',sans-serif;font-size:.9rem;
+  color:var(--dark);outline:none;transition:border-color .2s;background:#fafafa;
+}
+.form-input:focus{border-color:var(--red);background:#fff}
+.form-input::placeholder{color:#c4c9d4}
+.btn-submit{
+  width:100%;padding:.85rem;
+  background:linear-gradient(135deg,var(--red),#b0000a);
+  color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:.9rem;
+  border:none;border-radius:var(--radius);cursor:pointer;transition:all .3s;
+  margin-top:.5rem;
+}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(227,0,11,.3)}
+.switch-link{text-align:center;margin-top:1.5rem;font-size:.85rem;color:var(--muted)}
+.switch-link a{color:var(--red);font-weight:800;text-decoration:none}
+.switch-link a:hover{text-decoration:underline}
+.back-link{text-align:center;padding:1rem;border-top:1px solid var(--border)}
+.back-link a{color:var(--muted);font-size:.82rem;text-decoration:none;font-weight:700}
+.back-link a:hover{color:var(--red)}
+</style>
+</head>
+<body>
+
+<div class="login-wrap">
+
+  <div class="login-header">
+    <a class="logo" href="../index.html">🃏 PokeCard Store</a>
+    <h2>Buat Akun Baru</h2>
+    <p>Daftar gratis dan mulai koleksi kartumu!</p>
+  </div>
+
+  <div class="auth-tabs">
+    <button class="auth-tab" onclick="location.href='index.html'">Masuk</button>
+    <button class="auth-tab active">Daftar</button>
+  </div>
+
+  <div class="login-body">
+
+    <div class="alert" id="alertRegister"></div>
+
+    <!-- FORM REGISTER — id registerForm, username, email, password sesuai LKPD -->
+    <form id="registerForm" onsubmit="return false">
+      <div class="form-group">
+        <label class="form-label" for="username">Username</label>
+        <input class="form-input" type="text" id="username" name="username" placeholder="Buat username unik kamu" autocomplete="username"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="email">Email</label>
+        <input class="form-input" type="email" id="email" name="email" placeholder="contoh@email.com" autocomplete="email"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-input" type="password" id="password" name="password" placeholder="Min. 6 karakter" autocomplete="new-password"/>
+      </div>
+      <button class="btn-submit" type="button" onclick="doRegister()">Buat Akun →</button>
+    </form>
+
+    <div class="switch-link">
+      Sudah punya akun? <a href="index.html">Masuk di sini</a>
+    </div>
+  </div>
+
+  <div class="back-link">
+    <a href="../index.html">← Kembali ke Beranda</a>
+  </div>
+
+</div>
+
+<!-- REGISTER.JS sesuai LKPD -->
+<script src="js/register.js"></script>
+
+</body>
+</html>
