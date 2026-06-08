@@ -1,107 +1,245 @@
 <!DOCTYPE html>
-<!-- saved from url=(0040)file:///C:/Users/HP/Downloads/index.html -->
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Neon Minimalist Login Form</title>
-    <meta name="description" content="Dark-theme login form with glowing neon accents, parallax orbs and crisp focus states.">
-    <meta name="author" content="Aigars Silkalns / Colorlib">
-    <link rel="canonical" href="https://puikinsh.github.io/login-forms/forms/neon/">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,&lt;svg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 100 100&#39;&gt;&lt;circle cx=&#39;50&#39; cy=&#39;50&#39; r=&#39;48&#39; fill=&#39;%236366f1&#39;/&gt;&lt;text x=&#39;50&#39; y=&#39;68&#39; font-size=&#39;60&#39; text-anchor=&#39;middle&#39; fill=&#39;white&#39; font-family=&#39;system-ui,sans-serif&#39;&gt;L&lt;/text&gt;&lt;/svg&gt;">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Neon Minimalist Login Form">
-    <meta property="og:description" content="Dark-theme login form with glowing neon accents, parallax orbs and crisp focus states.">
-    <meta property="og:url" content="https://puikinsh.github.io/login-forms/forms/neon/">
-    <meta property="og:image" content="https://puikinsh.github.io/login-forms/assets/screenshots/neon.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Neon Minimalist Login Form">
-    <meta name="twitter:description" content="Dark-theme login form with glowing neon accents, parallax orbs and crisp focus states.">
-    <meta name="twitter:image" content="https://puikinsh.github.io/login-forms/assets/screenshots/neon.png">
-    <link rel="stylesheet" href="file:///C:/Users/HP/Downloads/style.css">
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Masuk — PokeCard Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --red:#e3000b;
+  --yellow:#ffcb05;
+  --dark:#1a1a2e;
+  --light:#f8f4ef;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --radius:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Nunito',sans-serif;
+  background:linear-gradient(135deg,var(--dark) 0%,#16213e 50%,#0f3460 100%);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:2rem;
+}
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='%23ffffff08'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
+
+.login-wrap{
+  background:#fff;
+  border-radius:20px;
+  width:100%;
+  max-width:420px;
+  overflow:hidden;
+  box-shadow:0 24px 80px rgba(0,0,0,.35);
+  position:relative;
+  z-index:1;
+}
+
+/* HEADER */
+.login-header{
+  background:linear-gradient(135deg,var(--red),#b0000a);
+  padding:2.5rem 2rem 2rem;
+  text-align:center;
+}
+.login-header .logo{
+  font-family:'Bangers',cursive;
+  font-size:2rem;
+  color:var(--yellow);
+  letter-spacing:.05em;
+  text-decoration:none;
+  display:block;
+  margin-bottom:.3rem;
+  text-shadow:2px 2px 0 rgba(0,0,0,.2);
+}
+.login-header h2{
+  color:#fff;
+  font-size:1.1rem;
+  font-weight:800;
+  margin-bottom:.2rem;
+}
+.login-header p{
+  color:rgba(255,255,255,.7);
+  font-size:.82rem;
+}
+
+/* TABS */
+.auth-tabs{
+  display:flex;
+  border-bottom:2px solid var(--border);
+}
+.auth-tab{
+  flex:1;
+  padding:.9rem;
+  text-align:center;
+  font-weight:800;
+  font-size:.85rem;
+  cursor:pointer;
+  border:none;
+  background:transparent;
+  color:var(--muted);
+  transition:all .2s;
+  border-bottom:3px solid transparent;
+  margin-bottom:-2px;
+  font-family:'Nunito',sans-serif;
+}
+.auth-tab.active{
+  color:var(--red);
+  border-bottom-color:var(--red);
+}
+
+/* BODY */
+.login-body{padding:2rem}
+
+/* ALERT */
+.alert{
+  padding:.8rem 1rem;
+  border-radius:8px;
+  font-size:.82rem;
+  font-weight:700;
+  margin-bottom:1rem;
+  display:none;
+}
+.alert.error{background:#fff0f0;border:1px solid #fecaca;color:#dc2626}
+.alert.success{background:#f0fdf4;border:1px solid #bbf7d0;color:#16a34a}
+.alert.show{display:block}
+
+/* FORM */
+.form-group{margin-bottom:1.2rem}
+.form-label{
+  display:block;
+  font-weight:800;
+  font-size:.8rem;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--dark);
+  margin-bottom:.5rem;
+}
+.form-input{
+  width:100%;
+  padding:.75rem 1rem;
+  border:2px solid var(--border);
+  border-radius:8px;
+  font-family:'Nunito',sans-serif;
+  font-size:.9rem;
+  color:var(--dark);
+  outline:none;
+  transition:border-color .2s;
+  background:#fafafa;
+}
+.form-input:focus{
+  border-color:var(--red);
+  background:#fff;
+}
+.form-input::placeholder{color:#c4c9d4}
+
+/* BUTTON */
+.btn-submit{
+  width:100%;
+  padding:.85rem;
+  background:linear-gradient(135deg,var(--red),#b0000a);
+  color:#fff;
+  font-family:'Nunito',sans-serif;
+  font-weight:800;
+  font-size:.9rem;
+  border:none;
+  border-radius:var(--radius);
+  cursor:pointer;
+  transition:all .3s;
+  margin-top:.5rem;
+  letter-spacing:.03em;
+}
+.btn-submit:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(227,0,11,.3);
+}
+
+/* SWITCH LINK */
+.switch-link{
+  text-align:center;
+  margin-top:1.5rem;
+  font-size:.85rem;
+  color:var(--muted);
+}
+.switch-link a{
+  color:var(--red);
+  font-weight:800;
+  text-decoration:none;
+  cursor:pointer;
+}
+.switch-link a:hover{text-decoration:underline}
+
+/* BACK LINK */
+.back-link{
+  text-align:center;
+  padding:1rem;
+  border-top:1px solid var(--border);
+}
+.back-link a{
+  color:var(--muted);
+  font-size:.82rem;
+  text-decoration:none;
+  font-weight:700;
+}
+.back-link a:hover{color:var(--red)}
+</style>
 </head>
 <body>
-    <div class="login-container">
-        <div class="login-card">
-            <div class="login-header">
-                <div class="logo-icon">⚡</div>
-                <h2>Sign In</h2>
-                <p>Access your account</p>
-            </div>
-            
-            <form class="login-form" id="loginForm" novalidate="">
-                <div class="form-group">
-                    <div class="input-wrapper">
-                        <input type="email" id="email" name="email" required="" autocomplete="email">
-                        <label for="email">Email</label>
-                        <span class="input-line"></span>
-                    </div>
-                    <span class="error-message" id="emailError"></span>
-                </div>
 
-                <div class="form-group">
-                    <div class="input-wrapper password-wrapper">
-                        <input type="password" id="password" name="password" required="" autocomplete="current-password">
-                        <label for="password">Password</label>
-                        <button type="button" class="password-toggle" id="passwordToggle" aria-label="Toggle password visibility">
-                            <span class="toggle-icon"></span>
-                        </button>
-                        <span class="input-line"></span>
-                    </div>
-                    <span class="error-message" id="passwordError"></span>
-                </div>
+<div class="login-wrap">
 
-                <div class="form-options">
-                    <div class="remember-wrapper">
-                        <input type="checkbox" id="remember" name="remember">
-                        <label for="remember" class="checkbox-label">
-                            <span class="custom-checkbox"></span>
-                            Keep me signed in
-                        </label>
-                    </div>
-                    <a href="file:///C:/Users/HP/Downloads/index.html#" class="forgot-password">Forgot password?</a>
-                </div>
+  <!-- HEADER -->
+  <div class="login-header">
+    <a class="logo" href="../index.html">🃏 PokeCard Store</a>
+    <h2>Selamat Datang Kembali!</h2>
+    <p>Masuk ke akun PokeCard Store kamu</p>
+  </div>
 
-                <button type="submit" class="login-btn btn">
-                    <span class="btn-text">Sign In</span>
-                    <span class="btn-loader"></span>
-                    <span class="btn-glow"></span>
-                </button>
-            </form>
+  <!-- TABS -->
+  <div class="auth-tabs">
+    <button class="auth-tab active" onclick="switchTab('login')">Masuk</button>
+    <button class="auth-tab" onclick="location.href='register.html'">Daftar</button>
+  </div>
 
-            <div class="divider">
-                <span>or</span>
-            </div>
+  <!-- BODY LOGIN -->
+  <div class="login-body">
 
-            <div class="social-login">
-                <button type="button" class="social-btn google-btn">
-                    <span class="social-icon google-icon"></span>
-                    <span>Continue with Google</span>
-                </button>
-                <button type="button" class="social-btn apple-btn">
-                    <span class="social-icon apple-icon"></span>
-                    <span>Continue with Apple</span>
-                </button>
-            </div>
+    <div class="alert" id="alertLogin"></div>
 
-            <div class="signup-link">
-                <p>New here? <a href="file:///C:/Users/HP/Downloads/index.html#">Create an account</a></p>
-            </div>
+    <!-- FORM LOGIN — id loginForm, username, password sesuai LKPD -->
+    <form id="loginForm" onsubmit="return false">
+      <div class="form-group">
+        <label class="form-label" for="username">Username</label>
+        <input class="form-input" type="text" id="username" name="username" placeholder="Masukkan username kamu" autocomplete="username"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-input" type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password"/>
+      </div>
+      <button class="btn-submit" type="button" onclick="doLogin()">Masuk Sekarang →</button>
+    </form>
 
-            <div class="success-message" id="successMessage">
-                <div class="success-icon">✓</div>
-                <h3>Welcome back!</h3>
-                <p>Redirecting to your dashboard...</p>
-            </div>
-        </div>
-        
-        <div class="background-effects">
-            <div class="glow-orb glow-orb-1"></div>
-            <div class="glow-orb glow-orb-2"></div>
-            <div class="glow-orb glow-orb-3"></div>
-        </div>
+    <div class="switch-link">
+      Belum punya akun? <a href="register.html">Daftar gratis</a>
     </div>
+  </div>
 
-    <script src="file:///C:/Users/shared/js/form-utils.js"></script>
-    <script src="file:///C:/Users/HP/Downloads/script.js"></script>
+  <div class="back-link">
+    <a href="../index.html">← Kembali ke Beranda</a>
+  </div>
 
-</body></html>
+</div>
+
+<!-- LOGIN.JS sesuai LKPD -->
+<script src="js/login.js"></script>
+
+</body>
+</html>
